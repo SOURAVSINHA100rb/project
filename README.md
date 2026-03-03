@@ -50,7 +50,40 @@ project/                              # Project root directory
 └── run.sh                            # Convenience script to run app
 ```
 
+## How It Works (Mermaid Diagram)
+
+```mermaid
+flowchart TD
+    C[Client / Swagger UI] --> A[FastAPI App<br/>app/main.py]
+    A --> R[API Router<br/>app/api/router.py]
+    R --> AR[Address Router<br/>app/modules/address/router.py]
+
+    AR --> S[Service Layer<br/>app/modules/address/service.py]
+    S --> CR[CRUD Layer<br/>app/modules/address/crud.py]
+    CR --> DB[(SQLite Database)]
+
+    AR --> SC[Schema Validation<br/>app/modules/address/schema.py]
+    CR --> M[ORM Model<br/>app/models/address.py]
+    DB -. mapped by .-> M
+
+    S -->|raises| BE[Business Exceptions<br/>app/exceptions/business.py]
+    BE --> EH[Exception Handlers<br/>app/exceptions/handlers.py]
+    EH --> A
+    A --> RESP[JSON Response]
+    RESP --> C
+```
+
 ## Run the Application
+
+Quick start (recommended) using script:
+
+```bash
+./run.sh
+```
+
+This script automatically creates/activates `.venv`, installs dependencies, and starts the FastAPI server.
+
+Or run manually:
 
 1. Create and activate a virtual environment:
 

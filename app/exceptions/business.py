@@ -21,3 +21,14 @@ class AddressNotFoundException(BusinessLogicException):
             error_code="address_not_found",
         )
 
+
+class InternalServerException(BusinessLogicException):
+    """Raised when an unexpected internal failure occurs."""
+
+    def __init__(self, message: str = "An unexpected error occurred. Please try again later."):
+        super().__init__(
+            message=message,
+            status_code=500,
+            error_code="internal_server_error",
+        )
+

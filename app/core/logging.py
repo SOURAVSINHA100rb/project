@@ -4,6 +4,8 @@ import logging
 
 from app.core.config import settings
 
+logger = logging.getLogger("app")
+
 
 def configure_logging() -> None:
     """Configure root logging for the entire application."""
